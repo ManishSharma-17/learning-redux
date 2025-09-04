@@ -1,18 +1,20 @@
 import React, { useState } from 'react'
 import Button from './common/Button'
+/// actions creators
 import { incrementBonus } from '../actions';
+import { useDispatch, useSelector } from 'react-redux';
 
-const points = ({ store }) => {
-    const [bonus, setBonus] = useState();
-    const increment = () => setBonus({ points: bonus.points + 1 });
+const Bonus = () => {
+    const dispatch = useDispatch()
+    const points = useSelector(state => state.bonus.points)
     return (
-        <div className='border p-4'>
-            <h2>Bonus ${store.getState().bonus.points}</h2>
+        <div className='border p-4 rounded-sm'>
+            <h2>Bonus ${points}</h2>
             <div className="flex gap-2 flex-col">
-                <Button text='increment' fun={() => store.dispatch(incrementBonus())} />
+                <Button text='increment' fun={() => dispatch(incrementBonus())} />
             </div>
         </div>
     )
 }
 
-export default points
+export default Bonus

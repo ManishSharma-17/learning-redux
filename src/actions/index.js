@@ -15,7 +15,7 @@ export function getUserAccount(id) {
     return async (dispatch, getState) => {
         try {
             dispatch(getUserAccountPending());
-            const data = await fetch(`http://localhost:3000/acsdfcounts/${id}`)
+            const data = await fetch(`http://localhost:3001/accounts/${id}`)
                 .then(res => res.json());
             dispatch(getUserAccountSuccess(data.amount));
         } catch (err) {

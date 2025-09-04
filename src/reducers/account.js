@@ -11,10 +11,13 @@ import {
 export function accountReducer(state = { amount: 0 }, action) {
     switch (action.type) {
         case GET_USER_ACCOUNT_PENDING:
+            // immutable code
             return { ...state, pending: true }
         case GET_USER_ACCOUNT_SUCCESS:
+            // immutable code
             return { amount: action.payload, pending: false }
         case GET_USER_ACCOUNT_REJECT:
+            // immutable code
             return { ...state, error: action.error, pending: false };
         case USER_INIT:
             // immutable code
