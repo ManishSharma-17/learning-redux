@@ -1,13 +1,8 @@
 import React, { useState } from 'react'
 import Button from './common/Button';
 import Input from './common/Input';
-/// action creators
-import {
-    increment,
-    decrement,
-    incrementByAmount
-} from '../actions'
 import { useDispatch, useSelector } from 'react-redux';
+import { increment, decrement, incrementByAmount } from '../slices/accountsSlice';
 
 const Account = () => {
     const [value, setValue] = useState(0);

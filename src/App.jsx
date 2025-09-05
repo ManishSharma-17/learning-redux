@@ -3,7 +3,8 @@ import './App.css'
 import Account from './components/Account'
 import Bonus from './components/Bonus'
 import Button from './components/common/Button';
-import { getUserAccount } from './actions'
+import Reward from './components/Reward';
+import { getUserAccount } from './slices/accountsSlice';
 
 function App() {
   const dispatch = useDispatch();
@@ -27,6 +28,7 @@ function App() {
       <div className="flex flex-col gap-4">
         <Account />
         <Bonus />
+        <Reward />
       </div>
     </section>
   )
